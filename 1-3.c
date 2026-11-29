@@ -7,14 +7,14 @@
  * @param R3 - значение переменной R3
  * @return рассчитанное значение
  */
-double R(double R1, double R2, double R3);
+double R(const double R1, const double R2, const double R3);
 /**
  * @brief точка входа в программу
  * @return 0, если программа выполнена корректно, иначе не 0
  */
 int main()
 {
-    double R1, R2, R3;
+    double R1 = 0, R2 = 0, R3 = 0;
     printf("R1 = ");
     scanf("%lf", &R1);
     printf("R2 = ");
