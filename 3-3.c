@@ -60,13 +60,14 @@ int main()
     checkSegment(xbegin, xend);
     checkStep(step);
 
-    for (int i = 0; xbegin + i * step <= xend + 1e-12; i++)
+    for (int i = 0; xbegin + i * step <= xend + DBL_EPSILON; i++)
     {
         double x = xbegin + i * step;
 
         if (isODZ(x))
         {
-            printf("x = %lf, y = %lf\n", x, getY(x));
+            printf("x = %lf, exact = %lf, sum = %lf, y = %lf\n",
+                   x, exp(2.0 * x), sumE(x, e), getY(x));
         }
         else
         {
@@ -120,7 +121,7 @@ void checkSegment(const double xbegin, const double xend)
 
 double getY(const double x)
 {
-    return sumE(x, 0.0001) - exp(2.0 * x);
+    return exp(2.0 * x);
 }
 
 double sumE(const double x, const double e)
