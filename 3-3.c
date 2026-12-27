@@ -55,7 +55,7 @@ int main()
     double xbegin = getValue("Enter xbegin: ");
     double xend = getValue("Enter xend: ");
     double step = getValue("Enter step: ");
-    double e = getValue("Enter accuracy e: ");
+    double e = pow(20, -4);
 
     checkSegment(xbegin, xend);
     checkStep(step);
