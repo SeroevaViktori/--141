@@ -52,10 +52,10 @@ double sumE(const double x, const double e);
  */
 int main()
 {
-    double xbegin = 0.1;
-    double xend = 1.0;
+    double xbegin = getValue("Enter xbegin: ");
+    double xend = getValue("Enter xend: ");
     double step = getValue("Enter step: ");
-    double e = pow(20, -4);
+    double e = getValue("Enter accuracy e: ");
 
     checkSegment(xbegin, xend);
     checkStep(step);
@@ -98,6 +98,7 @@ double getValue(const char* message)
 
 bool isODZ(const double x)
 {
+    (void)x;
     return true;
 }
 
@@ -128,16 +129,12 @@ double sumE(const double x, const double e)
 {
     double a = 1.0;
     double result = a;
+    int i = 0;
 
-    for (int i = 0; ; i++)
+    while (fabs(getY(x) - result) >= e)
     {
-        a *= (2.0 * x) / (i + 1);
-
-        if (fabs(a) < e)
-        {
-            break;
-        }
-
+        i++;
+        a *= (2.0 * x) / i;
         result += a;
     }
 
